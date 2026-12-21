@@ -2,21 +2,21 @@
 
 Neoficiální komunitní AI čeština pro Grand Theft Auto VI (Xbox Series build 1.0.2.1). Jde o raný testovací build.
 
-## Aktuální verze: v0.02
+## Aktuální verze: v0.03
 
-Přeloženo je 100 % hry (558 510 změněných klíčů v 2 338 souborech z celkových 566 942 záznamů napříč 2 344 tabulkami v `data.rpf`, `shared_minigame000.rpf` a `story000.rpf`; zbylé položky zůstávají shodné s angličtinou, například vlastní jména nebo názvy skladeb). Zahrnuje UI, menu, předměty, knihy, SMSky, Snapmatic, minihry a všechny příběhové i ambientní dialogy.
+Přeloženo je 100 % hry (558 688 změněných klíčů v 2 338 souborech z celkových 566 942 záznamů napříč 2 344 tabulkami v `data.rpf`, `shared_minigame000.rpf` a `story000.rpf`; zbylé položky zůstávají shodné s angličtinou, například vlastní jména nebo názvy skladeb). Zahrnuje UI, menu, předměty, knihy, SMSky, Snapmatic, minihry a všechny příběhové i ambientní dialogy.
 
-Základní překlad běžel z angličtiny přes `openai/gpt-5.6-luna`. Příběhové mise a vedlejší cutscény (481 souborů, 123 634 replik) pak prošly korekturou s uvažováním (`reasoning: medium`) a poznámkami k jednotlivým misím. Celé UI, předměty, SMSky, úkoly misí, minihry, příběh i zachycené rozpory v ostatních dialozích jsem následně zkontroloval proti oficiální polštině přímo z herních archivů (`EN + PL -> CZ`).
+Základní překlad běžel z angličtiny přes `openai/gpt-5.6-luna`. Přes 329 tisíc záznamů (kompletní UI, předměty, knihy, SMSky, celý Snapmatic, minihry, všechny hlavní mise, vedlejší cutscény, repliky hlavních postav i náhodná setkání v otevřeném světě) prošlo hloubkovou korekturou s uvažováním (`reasoning: medium`) oproti oficiální polštině přímo z herních archivů (`EN + PL -> CZ`) a u příběhových misí navíc s kontextovými poznámkami k ději. Ve verzi `v0.03` přibyly kompletní korektury zbývajících hlavních postav (Jason, Lucia, Kenton, Cal, Brian Heder, Drequan, Vicki, Mattia, Nicole, Baelux, Raul, Boobie Ike), celého Snapmaticu a všech náhodných setkání, vyčištění neviditelných řídicích znaků Unicode a finální odstranění polonismů i polských hashtagů.
 
 Kontrola oproti oficiální polštině (566 942 záznamů):
 - shoda mluvnického rodu: 99,4 %
 - shoda tykání a vykání: 99,8 %
 - chyby v herních tazích (`~n~`, `~sl:~` apod.): 0
-- polská písmena v textu: 0
+- polská písmena a neviditelné řídicí znaky v textu: 0
 
 ## Instalace
 
-1. V záložce [Releases](https://github.com/Tnlrk/GTA-6-CZ/releases/latest) stáhni `GTA6_CZ_v0.02_instalator.zip` a rozbal ho kamkoli na disk.
+1. V záložce [Releases](https://github.com/Tnlrk/GTA-6-CZ/releases/latest) stáhni `GTA6_CZ_v0.03_instalator.zip` a rozbal ho kamkoli na disk.
 2. Zavři hru a spusť `INSTALOVAT_CESTINU.bat` (pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace a Přesto spustit).
 3. Instalátor tě nechá vybrat složku se hrou (kde je `game_scarlett_master.exe`) a složku `mods` tvého portu (VODKA, LARP, VIctory nebo darner). Cesty si uloží do `install_config.json`, takže příště se už neptá.
 4. Pokud ve složce `mods` chybí `vicerpf_mods.dll`, instalátor ho stáhne sám přes přibalený `vicerpf`.
@@ -38,15 +38,15 @@ Při prvním spuštění si `vicerpf` jednorázově projde soubory hry (cca 2 a�
 
 ## Pro překladatele
 
-V [Releases](https://github.com/Tnlrk/GTA-6-CZ/releases/latest) je přiložený i samostatný balík `GTA6_CZ_v0.02_zdrojove_texty.zip` pro další úpravy a korektury. Obsahuje:
+V [Releases](https://github.com/Tnlrk/GTA-6-CZ/releases/latest) je přiložený i samostatný balík `GTA6_CZ_v0.03_zdrojove_texty.zip` pro další úpravy a korektury. Obsahuje:
 - všech 2 344 editovatelných UTF-8 `.zldbmt.json` tabulek (včetně rozbalených `global.zldbmt.json` a `snapmatic.zldbmt.json`, které jsou v instalačním balíčku kvůli velikosti binární),
-- jeden kompletní soubor `gta6_cz_v0.02.po` (566 942 klíčů, `msgid` angličtina, `msgstr` čeština) pro Poedit, Weblate nebo Crowdin.
+- jeden kompletní soubor `gta6_cz_v0.03.po` (566 942 klíčů, `msgid` angličtina, `msgstr` čeština) pro Poedit, Weblate nebo Crowdin.
 
 Pokud chceš texty nebo jejich část použít ve vlastní češtině, klidně můžeš. Jen mi prosím dej vědět (třeba přes [Issues](https://github.com/Tnlrk/GTA-6-CZ/issues)) a uveď odkaz na tento projekt. Stejně tak pokud uděláš korektury a budeš je chtít vrátit zpět sem, pošli je přes Issues.
 
 ## Hlášení chyb
 
-Jde o ranou testovací verzi `v0.02`, takže se chyby nebo překlepy ještě najdou. Pokud na něco narazíš, napiš to do [Issues](https://github.com/Tnlrk/GTA-6-CZ/issues) se screenshotem nebo citací věty.
+Jde o ranou testovací verzi `v0.03`, takže se chyby nebo překlepy ještě najdou. Pokud na něco narazíš, napiš to do [Issues](https://github.com/Tnlrk/GTA-6-CZ/issues) se screenshotem nebo citací věty.
 
 ## Použité nástroje a zdroje
 
