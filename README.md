@@ -6,13 +6,23 @@ Neoficiální komunitní AI čeština pro Grand Theft Auto VI (Xbox Series build
 
 Přeloženo je 100 % hry (558 738 změněných klíčů v 2 338 souborech z celkových 566 942 záznamů napříč 2 344 tabulkami v `data.rpf`, `shared_minigame000.rpf` a `story000.rpf`; zbylé položky zůstávají shodné s angličtinou, například vlastní jména nebo názvy skladeb). Zahrnuje UI, menu, předměty, knihy, noviny, weby, SMSky, Snapmatic, minihry a všechny příběhové i ambientní dialogy.
 
-Základní překlad běžel z angličtiny přes `openai/gpt-5.6-luna`. Ve verzi `v0.04` už **100 % celé hry** (všech 555 797 unikátních textových jednotek bez jediné výjimky) prošlo korekturou s uvažováním (`reasoning`) oproti oficiální polštině přímo z herních archivů (`EN + PL -> CZ`), u příběhových misí a vedlejších cutscén navíc s kontextovými poznámkami k ději. Součástí `v0.04` je také dotažení všech zbývajících 236 tisíc ambientních NPC dialogů, redakční průchod všech 1 038 knih, článků a webových textů, zkrácení přetažených časovaných titulků a UI popisků, sjednocení herní terminologie i cizojazyčných štítků (`Španělsky:`, `Kreolsky:` apod.), doladění Kentonova slangu a úplné vyčištění cizích znaků, non-NFC diakritiky a polonismů.
-
-Kontrola oproti oficiální polštině (566 942 záznamů):
-- pokrytí korekturou `EN + PL -> CZ`: 100,0 % (0 nezkorigovaných řádků)
-- shoda mluvnického rodu: 99,4 %
+Kontrola oproti oficiální polštině a technický audit (566 942 záznamů):
+- pokrytí korekturou `EN + PL -> CZ`: 100,0 % (všech 555 797 unikátních jednotek)
+- shoda mluvnického rodu s oficiální polštinou: 99,4 %
 - chyby v herních tazích (`~n~`, `~sl:~` apod.): 0
-- polská písmena, cizí abecedy a neviditelné řídicí znaky v textu: 0
+- polská písmena, cizí abecedy, nekomponovaná diakritika a neviditelné znaky: 0
+- ověření všech tří upravených RPF archivů přes `vicerpf`: 0 chyb, 0 varování
+
+## Jak překlad vznikal
+
+Překlad nevznikal jedním hromadným promptem z angličtiny. Prošel několika samostatnými fázemi, při kterých každá část hry dostala jiný kontext a jinou kontrolu:
+
+1. **Základní překlad a ochrana herních tagů:** Všech 566 942 záznamů se deduplikovalo na 555 797 unikátních jednotek a přeložilo přes `openai/gpt-5.6-luna`. Všechny herní tagy (`~n~`, `~sl:~`, tlačítka, ikony, barvy a proměnné) byly před překladem uzamčeny do zástupných tokenů a po každé úpravě automaticky validovány, aby hra nikde nepadala ani neukazovala rozbitý kód.
+2. **Korektura proti oficiální polštině Rockstaru (`EN + PL -> CZ`):** Z originálních herních archivů jsem vyextrahoval oficiální polskou lokalizaci (`polish_final.rpf`, `polish_minigame000.rpf`, `polish_story000.rpf`, shoda na 99,89 % klíčů). Polština řeší věci, které z angličtiny nepoznáš: mluvnický rod mluvčího i oslovovaného, tykání vs. vykání, jednotné vs. množné číslo, slovesa pohybu (jít vs. jet) a dvojznačné výrazy (například *under canopy* jako na padáku místo pod přístřeškem). Touto korekturou s uvažováním (`reasoning`) prošlo 100 % celé hry bez jediné výjimky.
+3. **Kontext příběhu a postav:** Pro 481 příběhových a vedlejších misí vznikly nejdřív poznámky k ději a vztahům postav, se kterými model korigoval příběhové dialogy a cutscény. Samostatnou kontrolou prošly hlavní postavy (Jason, Lucia, Kenton, Cal, Brian Heder, Drequan, Vicki, Mattia, Nicole, Baelux, Raul, Boobie Ike), včetně SMSek a Kentonova pouličního slangu.
+4. **Knihy, noviny, weby a Snapmatic:** Všech 1 038 delších textů nad 350 znaků (knižní pasáže, novinové články, parodické reklamy, weby a e-maily) prošlo samostatným redakčním průchodem zaměřeným na čtivost, český slovosled a satiru. Celý Snapmatic a video komentáře prošly úpravou pro přirozený internetový slang i bezpečné zabalení pod 1 MiB limit `snapmatic.zldbmt`.
+5. **Čitelnost titulků a délka UI:** Časované titulky (`~sl:...~`) prošly kontrolou rychlosti čtení (znaky za sekundu), takže se přetažené repliky zkrátily tak, aby se daly stihnout číst i při řízení nebo přestřelce. Stejně tak se zkrátily příliš dlouhé UI popisky a názvy tlačítek.
+6. **Sjednocení terminologie a čištění chyb:** Sjednotily se herní značky, lokace a mechaniky (`Vice City`, `Leonida`, `Mount Kalaga`, `Snapmatic`, `Peekhole`, `MyWays`, `Ammu-Nation`, schopnost `Focus` jako `Soustředění`, `Stash Bag` jako `taška na kořist`, hráčova akce `Defuse` u NPC jako `Uklidnit`, mimo akci podle kontextu) i cizojazyčné štítky (`Španělsky:`, `Kreolsky:` apod.). Závěrečné automatické audity odstranily zachycené polonismy, polské hashtagy a polské lokální adaptace jmen, cizí abecedy, nekomponovanou diakritiku (sjednoceno na Unicode NFC) i neviditelné řídicí znaky.
 
 ## Instalace
 
