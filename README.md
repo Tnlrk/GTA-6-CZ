@@ -2,9 +2,9 @@
 
 Neoficiální komunitní AI čeština pro Grand Theft Auto VI (Xbox Series build 1.0.2.1). Jde o raný testovací build.
 
-## Aktuální verze: v0.06
+## Aktuální verze: v0.07
 
-Přeloženo je 100 % hry (558 937 změněných klíčů ve 2 340 souborech z celkových 567 043 aktivních záznamů napříč 2 345 tabulkami v `data.rpf`, `shared_minigame000.rpf` a `story000.rpf`; zbylé položky zůstávají shodné s angličtinou, například vlastní jména, modely aut nebo názvy skladeb). Zahrnuje UI, menu, předměty, knihy, noviny, weby, SMSky, Snapmatic, minihry, podcasty v rádiu a všechny příběhové i ambientní dialogy.
+Přeloženo je 100 % hry (558 941 změněných klíčů ve 2 340 souborech z celkových 567 043 aktivních záznamů napříč 2 345 tabulkami v `data.rpf`, `shared_minigame000.rpf` a `story000.rpf`; zbylé položky zůstávají shodné s angličtinou, například vlastní jména, modely aut nebo názvy skladeb). Zahrnuje UI, menu, předměty, knihy, noviny, weby, SMSky, Snapmatic, minihry, podcasty v rádiu a všechny příběhové i ambientní dialogy.
 
 Kontrola oproti oficiální polštině a technický audit (567 043 záznamů):
 - pokrytí korekturou `EN + PL -> CZ`: 100,0 % (všech 558 284 unikátních jednotek)
@@ -23,11 +23,11 @@ Překlad nevznikal jedním hromadným promptem z angličtiny. Prošel několika 
 4. **Knihy, noviny, weby a Snapmatic:** Všech 1 038 delších textů nad 350 znaků (knižní pasáže, novinové články, parodické reklamy, weby a e-maily) prošlo samostatným redakčním průchodem zaměřeným na čtivost, český slovosled a satiru. Celý Snapmatic a video komentáře prošly úpravou pro přirozený internetový slang i bezpečné zabalení pod 1 MiB limit `snapmatic.zldbmt`.
 5. **Čitelnost titulků a délka UI:** Časované titulky (`~sl:...~`) prošly kontrolou rychlosti čtení (znaky za sekundu), takže se přetažené repliky zkrátily tak, aby se daly stihnout číst i při řízení nebo přestřelce. Stejně tak se zkrátily příliš dlouhé UI popisky a názvy tlačítek.
 6. **Sjednocení terminologie, font-safe typografie a čištění chyb:** Sjednotily se herní značky, lokace a mechaniky (`Vice City`, `Leonida`, `Mount Kalaga`, `Snapmatic`, `Peekhole`, `MyWays`, `Ammu-Nation`, schopnost `Focus` jako `Soustředění`, `Stash Bag` jako `taška na kořist`, hráčova akce `Defuse` u NPC jako `Uklidnit`, `Study` jako `Studovat`, `Cinematic` jako `Filmová kamera`) i cizojazyčné štítky (`Španělsky:`, `Kreolsky:` apod.). Typografie (trojtečky, pomlčky, apostrofy a uvozovky) byla sjednocena výhradně na znaky, které Rockstar prokazatelně používá v 1,15 milionu oficiálních EN a PL textů, aby v herních fontech nechyběly glyfy. Závěrečné automatické audity odstranily polonismy, polské hashtagy, cizí abecedy, nekomponovanou diakritiku (Unicode NFC) i neviditelné řídicí znaky.
-7. **Cílené rozdílové korektury primárně podle polštiny (obchody, zbraně, tuning a dialogy):** Prošly se kompletně všechny tabulky obchodů, Ammu-Nation, zbraní, jejich dílů, munice a tuningu vozidel (`idb_weapon_mod`, `idb_weapon`, `idb_weapon_decoration`, `idb_ammo`, `idb_shop_menu`, `idb_vehiclemod`), opravili se zbrojařští a automobiloví falešní přátelé (například závěr místo zámek, rám místo kostra/obroučky, volant místo disk/kola, povrchová úprava místo dokončení, předpažbí, pažbení, sjednocené názvy hlavní a zásobníků), vyčistily se zbylé časovací bugy `~sl:~`, EN/PL desyncy a nejsilněji podezřelé kalky či zapomenutá anglická slova v příběhových dialozích.
+7. **Cílené rozdílové korektury primárně podle polštiny (všechny obchody, úkoly misí a dialogy):** Rozdílovou kontrolou primárně podle oficiální polštiny prošlo 100 % obchodních a předmětových tabulek (`idb_weapon_mod`, `idb_weapon`, `idb_weapon_decoration`, `idb_ammo`, `idb_shop_menu`, `idb_vehiclemod`, `idb_clothing`, `idb_cosmetic`, `idb_collectible`, `idb_vehicle`, `idb_commodity_story000`, `idb_fee`, `idb_consumable` aj.), všechny úkoly a pokyny misí (`wave4_missions`) i všech 11 418 podezřelých a délkově odchýlených dialogů napříč hlavním příběhem, náhodnými setkáními `ie_*`, Jasonem, Lucií, vedlejšími postavami i světem. Opravili se zbrojařští a automobiloví falešní přátelé (závěr místo zámek, rám místo kostra/obroučky, volant místo disk/kola, povrchová úprava místo dokončení, předpažbí, pažbení), vyčistily se zbylé časovací bugy `~sl:~`, EN/PL desyncy, vynechané části vět i anglické kalky.
 
 ## Instalace
 
-1. V záložce [Releases](https://github.com/Tnlrk/GTA-6-CZ/releases/latest) stáhni `GTA6_CZ_v0.06_instalator.zip` a rozbal ho kamkoli na disk.
+1. V záložce [Releases](https://github.com/Tnlrk/GTA-6-CZ/releases/latest) stáhni `GTA6_CZ_v0.07_instalator.zip` a rozbal ho kamkoli na disk.
 2. Zavři hru a spusť `INSTALOVAT_CESTINU.bat` (pokud Windows zobrazí upozornění SmartScreen, klikni na Další informace a Přesto spustit).
 3. Instalátor tě nechá vybrat složku se hrou (kde je `game_scarlett_master.exe`) a složku `mods` tvého portu (VODKA, LARP, VIctory nebo darner). Cesty si uloží do `install_config.json`, takže příště se už neptá.
 4. Pokud ve složce `mods` chybí `vicerpf_mods.dll`, instalátor ho stáhne sám přes přibalený `vicerpf`.
@@ -49,15 +49,15 @@ Při prvním spuštění si `vicerpf` jednorázově projde soubory hry (cca 2 a�
 
 ## Pro překladatele
 
-V [Releases](https://github.com/Tnlrk/GTA-6-CZ/releases/latest) je přiložený i samostatný balík `GTA6_CZ_v0.06_zdrojove_texty.zip` pro další úpravy a korektury. Obsahuje:
+V [Releases](https://github.com/Tnlrk/GTA-6-CZ/releases/latest) je přiložený i samostatný balík `GTA6_CZ_v0.07_zdrojove_texty.zip` pro další úpravy a korektury. Obsahuje:
 - všech 2 345 editovatelných UTF-8 `.zldbmt.json` tabulek (včetně rozbalených `global.zldbmt.json` a `snapmatic.zldbmt.json`, které jsou v instalačním balíčku kvůli velikosti binární),
-- jeden kompletní soubor `gta6_cz_v0.06.po` (567 043 klíčů, `msgid` angličtina, `msgstr` čeština) pro Poedit, Weblate nebo Crowdin.
+- jeden kompletní soubor `gta6_cz_v0.07.po` (567 043 klíčů, `msgid` angličtina, `msgstr` čeština) pro Poedit, Weblate nebo Crowdin.
 
 Pokud chceš texty nebo jejich část použít ve vlastní češtině, klidně můžeš. Jen mi prosím dej vědět (třeba přes [Issues](https://github.com/Tnlrk/GTA-6-CZ/issues)) a uveď odkaz na tento projekt. Stejně tak pokud uděláš korektury a budeš je chtít vrátit zpět sem, pošli je přes Issues.
 
 ## Hlášení chyb
 
-Jde o ranou testovací verzi `v0.06`, takže se chyby nebo překlepy ještě najdou. Pokud na něco narazíš, napiš to do [Issues](https://github.com/Tnlrk/GTA-6-CZ/issues) se screenshotem nebo citací věty.
+Jde o ranou testovací verzi `v0.07`, takže se chyby nebo překlepy ještě najdou. Pokud na něco narazíš, napiš to do [Issues](https://github.com/Tnlrk/GTA-6-CZ/issues) se screenshotem nebo citací věty.
 
 ## Použité nástroje a zdroje
 
