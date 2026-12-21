@@ -13,6 +13,10 @@ Kontrola oproti oficiální polštině a technický audit (567 043 záznamů):
 - polská písmena, cizí abecedy, nekomponovaná diakritika a nepodporované typografické znaky: 0
 - ověření všech tří upravených RPF archivů přes `vicerpf`: 0 chyb, 0 varování
 
+## Alternativní a dále vyvíjená čeština
+
+Pokud hledáš jinou aktivně vyvíjenou komunitní češtinu pro GTA VI, mrkni i na projekt od DANOdre v repozitáři [DANOdre/cestiny](https://github.com/DANOdre/cestiny/releases/tag/grand-theft-auto-vi-20261219-183046). Oba překlady vznikaly nezávisle a část oprav z téhle verze (například shody rodu a přeložené zvukové popisky) postupně přebírá i tam.
+
 ## Jak překlad vznikal
 
 Překlad nevznikal jedním hromadným promptem z angličtiny. Prošel několika samostatnými fázemi, při kterých každá část hry dostala jiný kontext a jinou kontrolu:
