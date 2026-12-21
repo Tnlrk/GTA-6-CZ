@@ -249,7 +249,26 @@ if (-not $gameDir -or -not $modsDir) {
     Write-Host "Cesty uloženy do install_config.json (příště už se tě na ně nezeptám)." -ForegroundColor Green
 }
 
+function Wait-ForGameClosed {
+    while ($true) {
+        $running = Get-Process -Name "game_scarlett_master*","vodka*" -ErrorAction SilentlyContinue
+        if (-not $running) {
+            break
+        }
+        $names = ($running | Select-Object -ExpandProperty ProcessName -Unique) -join ", "
+        Write-Host ""
+        Write-Host "[UPOZORNĚNÍ] Hra nebo VODKA Launcher právě běží ($names)." -ForegroundColor Yellow
+        Write-Host "Zavři prosím hru i launcher, jinak nepůjde zapsat soubory modu." -ForegroundColor Yellow
+        $ans = Read-Host "Stiskni Enter po zavření hry (nebo napiš K pro ukončení instalátoru)"
+        if ($ans -and $ans.Trim().ToUpper() -eq "K") {
+            Write-Host "[ZRUŠENO] Instalace byla ukončena uživatelem." -ForegroundColor Red
+            Pause-Exit 1
+        }
+    }
+}
+
 if ($Uninstall) {
+    Wait-ForGameClosed
     Write-Host ""
     Write-Host "Odinstalovávám '$ModName'..." -ForegroundColor Yellow
     & $VicexPath mod uninstall $gameDir $ModName --mods $modsDir
@@ -285,6 +304,8 @@ if (-not $pkg) {
     Write-Host "[CHYBA] Nebyl nalezen žádný balíček češtiny (ani lokálně, ani na GitHub Releases)." -ForegroundColor Red
     Pause-Exit 1
 }
+
+Wait-ForGameClosed
 
 Write-Host ""
 Write-Host "Instaluji balíček:" -ForegroundColor Cyan
