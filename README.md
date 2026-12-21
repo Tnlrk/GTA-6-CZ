@@ -62,7 +62,7 @@ Pokud chceš texty nebo jejich část použít ve vlastní češtině, klidně m
 
 ## Hlášení chyb
 
-Jde o ranou testovací verzi `v0.08`, takže se chyby nebo překlepy ještě najdou. Pokud na něco narazíš, napiš to do [Issues](https://github.com/Tnlrk/GTA-6-CZ/issues) se screenshotem nebo citací věty.
+Jde o ranou testovací verzi `v0.08`, takže se chyby nebo překlepy ještě najdou. Pokud na něco narazíš, napiš to prosím do [Issues u DANOdre/cestiny](https://github.com/DANOdre/cestiny/issues) se screenshotem nebo citací věty, kde se texty dál aktivně opravují.
 
 ## Použité nástroje a zdroje
 
